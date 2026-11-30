@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="头像占位图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3b36"/>
+      <stop offset="55%" stop-color="#12302c"/>
+      <stop offset="100%" stop-color="#0d1a19"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ef0d4"/>
+      <stop offset="100%" stop-color="#3fae94"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="24%" r="62%">
+      <stop offset="0" stop-color="#5ccfb0" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#5ccfb0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="128" cy="104" r="176" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1">
+    <circle cx="200" cy="200" r="104"/>
+    <circle cx="200" cy="200" r="146"/>
+    <path d="M200 54v292M54 200h292"/>
+  </g>
+
+  <text x="200" y="200" fill="url(#mark)" font-family="Inter, 'Segoe UI', system-ui, sans-serif"
+        font-size="168" font-weight="600" letter-spacing="-8"
+        text-anchor="middle" dominant-baseline="central">L</text>
+  <circle cx="268" cy="262" r="7" fill="#5ccfb0"/>
+</svg>

@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+# 说明（重要）：
+#  本项目默认使用「从分支部署」——在仓库 Settings → Pages 里
+#  把 Source 设为 Deploy from a branch，分支 main、目录 /(root) 即可，
+#  这个工作流完全不需要，可以忽略或删除。
+#
+#  只有当你更喜欢用 GitHub Actions 发布（比如想把源文件放在别的分支、
+#  或需要构建步骤）时，才这样做：
+#    1. Settings → Pages → Source 选择 "GitHub Actions"
+#    2. 把下面的 push 触发器取消注释
+#  两种方式不要同时配置，否则 Actions 发布会因为 Pages 源不是 Actions 而失败。
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 纯静态站点，无需构建；直接上传仓库根目录
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 页面没有找到</title>
+<meta name="robots" content="noindex">
+<!-- 404 页面使用内联样式：GitHub Pages 在不同路径下返回它，相对路径可能失效 -->
+<style>
+  :root {
+    --bg: #fcfcfb; --ink: #14161a; --ink-2: #4c5259; --ink-3: #82888f;
+    --line: #e7e7e2; --accent: #16695a; --surface: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0c0e11; --ink: #eef1f4; --ink-2: #a7aeb7; --ink-3: #7b838d; --line: #23282f; --accent: #5ccfb0; --surface: #14171c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 32px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", sans-serif; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card { max-width: 480px; text-align: center; }
+  .code {
+    font-size: clamp(4.5rem, 18vw, 7rem); font-weight: 650; line-height: 1;
+    letter-spacing: -.05em; color: var(--accent);
+  }
+  h1 { margin: 8px 0 12px; font-size: 1.35rem; letter-spacing: -.02em; }
+  p { margin: 0 0 28px; color: var(--ink-2); font-size: .95rem; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 999px; font-size: .92rem;
+    font-weight: 550; text-decoration: none; border: 1px solid var(--line);
+    color: var(--ink); background: var(--surface); transition: .2s ease;
+  }
+  a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  a:hover { transform: translateY(-2px); }
+  .hint { margin-top: 34px; font-size: .8rem; color: var(--ink-3); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="code">404</p>
+    <h1>这个页面走丢了</h1>
+    <p>链接可能已经失效，或者地址拼错了一个字符。</p>
+    <div class="actions">
+      <a class="primary" href="/">回到首页</a>
+      <!-- ✏️ 需要替换：你的 GitHub 主页（若部署在子路径，把 href 改成 /仓库名/） -->
+      <a href="https://github.com/your-username">访问 GitHub</a>
+    </div>
+    <p class="hint">如果你是通过旧链接进来的，试试从首页重新导航。</p>
+  </main>
+</body>
+</html>
