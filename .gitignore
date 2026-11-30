@@ -11,3 +11,6 @@ desktop.ini
 # 依赖与构建产物（本项目为纯静态，通常不需要）
 node_modules/
 dist/
+
+# WorkBuddy 本地工作数据
+.workbuddy/
